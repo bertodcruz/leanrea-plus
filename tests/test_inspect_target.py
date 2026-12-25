@@ -109,6 +109,38 @@ class InspectTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'changed'):
                 module.inspect_target(self.target)
 
+    def test_windows_stat_and_fstat_ctime_can_differ(self):
+        from types import SimpleNamespace
+        module = self.load()
+        real_fstat = os.fstat
+        def windows_fstat(fd):
+            info = real_fstat(fd)
+            fields = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+            values = {field: getattr(info, field) for field in fields}
+            values['st_ctime_ns'] += 1000000
+            return SimpleNamespace(**values)
+        with mock.patch.object(module, 'WINDOWS', True, create=True), \
+             mock.patch.object(module.os, 'fstat', side_effect=windows_fstat):
+            self.assertEqual(module.inspect_target(self.target)['format'], 'unknown')
+
+    def test_windows_descriptor_ctime_mutation_is_rejected(self):
+        from types import SimpleNamespace
+        module = self.load()
+        real_fstat = os.fstat
+        calls = 0
+        def changing_fstat(fd):
+            nonlocal calls
+            calls += 1
+            info = real_fstat(fd)
+            fields = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+            values = {field: getattr(info, field) for field in fields}
+            values['st_ctime_ns'] += calls * 1000000
+            return SimpleNamespace(**values)
+        with mock.patch.object(module, 'WINDOWS', True), \
+             mock.patch.object(module.os, 'fstat', side_effect=changing_fstat):
+            with self.assertRaisesRegex(ValueError, 'changed while reading'):
+                module.inspect_target(self.target)
+
     def test_fixed_tool_allowlist_missing_dependency(self):
         module = self.load()
         expected = ('file', 'strings', 'readelf', 'objdump', 'otool', 'dumpbin', 'zword')

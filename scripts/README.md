@@ -50,7 +50,10 @@ Directories, missing paths, nonregular files, symlinks (including parent
 components), and detected Windows reparse points are rejected. `O_NOFOLLOW` is
 used when available; `O_NONBLOCK` prevents an unexpected FIFO replacement from
 blocking where supported. Device/inode, mode, size, mtime and ctime are compared
-before opening, after opening, and after reading. Parent components are rechecked
+before opening, after opening, and after reading. On Windows, cross-API comparisons
+exclude ctime: observed native `lstat` and `fstat` values can use different semantics
+after a write. Descriptor-to-descriptor ctime changes still cause rejection; POSIX
+cross-API ctime comparisons remain enabled. Parent components are rechecked
 before and after reading; the named target must still match the open descriptor.
 
 These checks detect ordinary replacements and observed mutations, **not a secure

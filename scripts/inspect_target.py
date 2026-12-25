@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import stat
 
+WINDOWS = os.name == 'nt'
 TOOLS = ('file', 'strings', 'readelf', 'objdump', 'otool', 'dumpbin', 'zword')
 
 
@@ -40,8 +41,10 @@ def checked_path(target):
 
 
 def identity(info):
-    return (info.st_dev, info.st_ino, info.st_mode, info.st_size,
-            info.st_mtime_ns, info.st_ctime_ns)
+    values = (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns)
+    # Windows stat and fstat can expose different ctime semantics after writes.
+    # Do not compare ctime across those APIs; retain it on POSIX.
+    return values if WINDOWS else values + (info.st_ctime_ns,)
 
 
 def inspect_target(target):
@@ -58,7 +61,9 @@ def inspect_target(target):
         header = os.read(fd, 32)
         after = os.fstat(fd)
         checked_path(path)
-        if identity(opened) != identity(after) or identity(after) != identity(path.lstat()):
+        if (identity(opened) != identity(after)
+                or opened.st_ctime_ns != after.st_ctime_ns
+                or identity(after) != identity(path.lstat())):
             raise ValueError('target changed while reading')
         size = after.st_size
     finally:
