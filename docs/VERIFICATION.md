@@ -16,4 +16,48 @@
 - Exact staged-content/reachable-history named-pattern scan found no matches across 27 index files and 15 historical blobs at the initial scan. Gitleaks was unavailable; this limited scanner is not proof that no secret exists. Final diff whitespace check passed after removing one extra blank line.
 - Actual Linux smoke: existing `/usr/bin/x86_64-linux-gnu-readelf` identified as ELF; GNU readelf 2.44 independently reported ELF64 little-endian x86-64. No decompiler was installed or run. Core measured 11,624 UTF-8 bytes.
 
+## Native CI and public-source verification — 2026-12-25
+
+The public repository is a verified native fork of `aicodeking/leanrea`; remote SHA,
+anonymous fresh clone, tracked-byte comparison, Git integrity and tests were checked.
+The project has its own write-enabled deploy key; no credentials are committed.
+
+Initial Windows CI identified two real defects. Git checkout converted skill line
+endings to CRLF; `.gitattributes` now keeps text LF and a regression checks that rule.
+Native benign-fixture diagnostics also showed Windows `lstat` ctime retaining creation
+time while `fstat` ctime changed after a rewrite, with all other identity fields equal.
+The fix excludes ctime only from Windows cross-API comparisons while preserving
+same-descriptor mutation checks and POSIX ctime checks. Both new regression tests
+were observed failing before the fix and passing after it. Pi-Pocket/DeepSeek Flash
+independently reviewed that change and returned no concerns or logic errors.
+
+The updated aggregate suite passes **19 tests, no skips**, locally. Six native jobs
+at code revision `382dd8451fcd0f163f6264b7cd8bebb71cf760e3` also passed all 19:
+
+| Host | Architecture | Python versions observed | Evidence |
+|---|---|---|---|
+| Ubuntu hosted Linux | x86-64 | 3.10.22, 3.13.18 | [3.10 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51711135412/job/159855330397), [3.13 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51711135412/job/159855330376) |
+| Windows Server 2025 | AMD64 | 3.10, 3.13.17 | [3.10 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51711135412/job/159855330091), [3.13 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51711135412/job/159855330373) |
+| macOS 15.8.3 | x86-64 | 3.10.22, 3.13.17 | [3.10 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51711135412/job/159855330527), [3.13 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51711135412/job/159855330375) |
+
+That parent run was superseded/cancelled because its Apple Silicon job stayed queued;
+the six successful jobs are evidence, **not a claim that the parent workflow passed**.
+The current required workflow covers Linux/Windows Server/Intel macOS on Python
+3.10/3.13. Apple Silicon has a separate, explicitly availability-dependent manual
+qualification workflow rather than silently declaring its queued job successful.
+
+An earlier **16-test** revision passed on macOS 26.7.3 arm64/Python 3.13.17:
+[initial arm64 job](https://github.com/bertodcruz/leanrea-plus/actions/runs/51710320352/job/159852683802).
+Repeated current-suite ARM requests using documented macOS labels stayed queued
+without an assigned runner during bounded waits; the cause was not established.
+No current 19-test Apple Silicon pass is claimed. Check [required CI](https://github.com/bertodcruz/leanrea-plus/actions/workflows/checks.yml)
+and [manual ARM qualification](https://github.com/bertodcruz/leanrea-plus/actions/workflows/apple-silicon.yml)
+for subsequent exact revisions and outcomes. This separation is a disclosed coverage
+limit, not removal of a failing test or evidence of ARM incompatibility.
+
+Windows Server is not Windows 10/11 desktop validation. Neither helper/documentation
+checks nor a platform's presence establish external decompiler or installed-agent
+workflow correctness. Source archives and Git bundles are verified against their
+exported commit; downloadable verification/checksum files identify the exact build.
+
 This record is not a compatibility certification for external tools, decompilers or agent harnesses. No benchmark was performed.

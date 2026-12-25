@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — release candidate, 2026-12-25
+## 0.1.0 — 2026-12-25
 
 ### Added
 
@@ -20,8 +20,10 @@
 - Preserved the old `leanrea` entry as navigation to the canonical root; whole-repository installation is now required.
 - Moved original benchmark material to historical archive; it is not supported active tooling and its numbers are not LeanREA+ claims.
 
-### Limitations
+### Verification and limitations
 
-- Public fork/push/release remains blocked on new-repository GitHub authorization.
-- External decompilers and native Windows/macOS/harness behavior are documented but unverified; no untested Java exporter is shipped.
+- Public native fork and repository-scoped deploy key established; source preserved and anonymous-clone restoration verified.
+- Native CI exposed and reproduced Windows LF-checkout and `stat`/`fstat` ctime issues; fixed with regression tests and independent Pi-Pocket review.
+- The 19-test helper/documentation suite passes Linux, Windows Server and Intel macOS checks on Python 3.10/3.13. Current Apple Silicon qualification remains availability-dependent and separate; earlier 16-test arm64 evidence is not mislabeled as the current-suite pass.
+- External decompilers, Windows desktop and end-to-end harness behavior are not certified; no untested Java exporter is shipped.
 - Comparative performance/token benchmarks are deferred. See PROJECT_STATUS.md for exact test evidence and remaining gates.

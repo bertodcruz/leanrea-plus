@@ -1,6 +1,6 @@
 # LeanREA+ v0.1.0 release notes
 
-**Status: local release candidate; not a published GitHub release.**
+**Version: v0.1.0.** Public source and release downloads: [bertodcruz/leanrea-plus](https://github.com/bertodcruz/leanrea-plus).
 
 LeanREA+ keeps LeanREA's direct-CLI approach while separating platform/tool detail from the core and making evidence, dependency failures and workspace behavior explicit. No MCP, required database, service, cloud provider or framework is added. Optional tools are never automatically installed.
 
@@ -17,10 +17,10 @@ Keep the entire repository directory together. The new canonical skill is root `
 
 ## Verification boundary
 
-Linux container helper tests and a real existing ELF header inspection were exercised. Native Windows/macOS, external Zword/Ghidra and end-to-end agent harness compatibility are not certified. CI is prepared, not run remotely. Pseudocode is inferred semantics, never a guaranteed reconstruction of original source. See [status](PROJECT_STATUS.md), [verification](docs/VERIFICATION.md) and [audit](docs/COMMUNITY_AUDIT.md).
+Linux container helper tests and a real existing ELF header inspection were exercised. Native CI checks qualify the documentation/optional-helper scope only; exact environments and outcomes are recorded in [verification](docs/VERIFICATION.md). External Zword/Ghidra execution, Windows 10/11 desktop behavior and end-to-end agent harness compatibility are not certified. Pseudocode is inferred semantics, never guaranteed original source. See [status](PROJECT_STATUS.md) and [audit](docs/COMMUNITY_AUDIT.md).
 
 ## Known gaps
 
-Eight fork histories were inaccessible; GitHub's 914-record/906-counter discrepancy remains unresolved. No new benchmarks, Ghidra Java pseudocode exporter or automatic tool installer is shipped. Publishing needs a separately authorized new GitHub fork; the existing widget deploy key does not grant this access.
+Eight fork histories were inaccessible; GitHub's 914-record/906-counter discrepancy remains unresolved. No new benchmarks, Ghidra Java pseudocode exporter or automatic tool installer is shipped. The public native fork preserves upstream history, and future pushes use a dedicated project deploy key rather than the unrelated widget key.
 
 MIT license and original upstream attribution are preserved. Optional third-party tools retain their own licenses. No private target files, API keys, unrelated fork binaries or raw audit outputs belong in release assets.

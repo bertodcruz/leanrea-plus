@@ -2,7 +2,7 @@
 
 ## Current Version
 
-v0.1.0 local release candidate, 2026-12-25. **Not a public GitHub release.** Public native fork, push and remote CI are blocked on new-repository authorization. No project credentials are bundled.
+v0.1.0, 2026-12-25. Public native fork: [bertodcruz/leanrea-plus](https://github.com/bertodcruz/leanrea-plus), preserving the AICodeKing parent/history. Repository-specific write access and a fresh anonymous clone were verified. Release artifacts and exact CI outcomes are linked in the verification record; optional-tool/harness gaps remain explicit. No credentials are bundled.
 
 ## Project Overview
 
@@ -26,14 +26,14 @@ Reliability, capability, cross-platform compatibility, token efficiency, speed, 
 - Available community histories audited and contributions assigned dispositions.
 - Modular core and Windows/Linux/macOS guidance, Zword/Ghidra modules and targeted workflows written.
 - Raw pipe, scratch cleanup, shell distinction, missing-tool, Electron unpacked adjacency and evidence-reporting issues addressed in guidance.
-- Optional helper and nine regression tests completed; parent independently reran the suite.
+- Optional helper regression suite completed; parent independently reran it and added native Windows metadata regressions.
 - Documentation/link/size/legacy-entry checks implemented; final aggregate result recorded in verification after integration.
 - Native Linux ELF header inspection completed using an existing trusted host tool without executing the inspected target through the helper.
 - Human documentation, attribution, roadmap, release notes and pinned offline CI prepared.
 
 ## Work in Progress
 
-Independent final review passed with no security concerns or logic errors. The aggregate Linux suite passes all 16 tests with no skips; fixture-only portability refinements were applied after the review. Exact staged-content and reachable-history named-pattern scans found no matches (27 index files, 15 historical blobs at the initial scan); Gitleaks is unavailable, and this limited scan is not a guarantee. Public publication, remote CI and broader runtime qualification remain separate gates. Export verification is recorded alongside the produced artifacts.
+Independent final review passed with no security concerns or logic errors. After native Windows CI findings, LF checkout normalization and platform-specific metadata handling gained regression tests; Pi-Pocket independently approved the fix. The current local aggregate suite passes all 19 tests, no skips. Exact-index/reachable-history named-pattern scans found no matches; Gitleaks was unavailable and this limited scan is not a guarantee. Remaining work is broader external-tool, desktop-OS and harness qualification, not a claim that all such behavior is verified.
 
 ## Community Audit Status
 
@@ -43,7 +43,7 @@ Coverage gaps: unavailable histories, unadvertised/private refs, non-atomic inve
 
 ## Known Issues
 
-- Existing deploy key is widget-repository-specific; no new-fork creation credential is available. Saved GitHub web login was rejected once; no retries/recovery attempted.
+- GitHub CI exposed Windows LF-checkout and `lstat`/`fstat` ctime differences; both were reproduced and fixed. Native Windows Server checks pass for the helper/documentation scope, not Windows 10/11 desktop certification.
 - Ghidra automated pseudocode export requires a real reviewed/tested script; none is shipped. Version-specific loader behavior remains unverified.
 - Zword state containment, runtime results and tool/platform minimum-version details need actual host testing.
 - Helper path race checks are not a secure snapshot/sandbox; Windows lacks portable `O_NOFOLLOW` protection. See scripts/README.md.
@@ -53,10 +53,11 @@ Coverage gaps: unavailable histories, unadvertised/private refs, non-atomic inve
 
 | Platform | Status | Actual evidence |
 |---|---|---|
-| Linux x86-64 | Partial | Available Linux container, Python 3.14.9 helper suite and existing ELF header smoke test; not every external CLI |
-| Windows 10/11 | Unverified | Native PowerShell guidance and CI prepared; no native run |
-| macOS Intel | Unverified | Native guidance; no native run |
-| macOS Apple Silicon | Unverified | Native guidance; no native run |
+| Linux x86-64 | Partial | Python 3.10/3.13 native hosted CI: 19 tests; local Python 3.14.9 suite and ELF smoke; not every external CLI |
+| Windows 10/11 desktop | Unverified | Native PowerShell guidance; hosted Server tests are not desktop certification |
+| Windows Server 2025 x86-64 | Partial | Native hosted CI with Python 3.10/3.13: 19 tests |
+| macOS Intel | Partial | macOS 15.8.3 x86-64 hosted CI with Python 3.10/3.13: 19 tests |
+| macOS Apple Silicon | Partial | Earlier 16-test revision passed on macOS 26.7.3 arm64; current 19-test qualification remains pending runner availability |
 
 | Agent | Status |
 |---|---|
@@ -70,7 +71,7 @@ No platform/harness becomes Verified merely because documentation exists. Option
 
 ## Testing Status
 
-See [verification record](docs/VERIFICATION.md). Benign signature/path/error/missing-tool fixtures, bounded reads, mutation checks, temporary-environment behavior and documentation regressions are covered by offline tests. Python 3.10+ syntax is a design/check target, not a local Python 3.10 execution pass. CI covers Python 3.10/3.13 only when actually run.
+See [verification record](docs/VERIFICATION.md). The local aggregate suite has 19 tests. Benign signature/path/error/missing-tool fixtures, bounded reads, mutation checks, temporary-environment behavior and documentation regressions are covered. Native CI runs record OS/architecture/Python separately; a hosted Server runner is not Windows desktop certification, and offline checks do not validate external decompilers or complete agent workflows.
 
 ## Deferred Improvements
 
@@ -86,10 +87,10 @@ Documentation syntax checks are deliberately limited rather than a full Markdown
 
 ## Next Steps
 
-1. Preserve reviewed local source/history and export reproducible release-candidate artifacts; verify restoration from the exported history separately.
-2. Establish authorized public native fork `bertodcruz/leanrea-plus`, repository-scoped write access and push only reviewed files/history.
-3. Verify remote SHA, fresh clone recovery, CI and release metadata before claiming publication.
-4. Run native platform and optional decompiler/harness tests as environments become available; update exact labels.
+1. Retain reviewed source/history, release artifacts and checksum/restore evidence.
+2. Keep future upstream synchronization manual and reviewed; use only the project-specific deploy key for pushes.
+3. Verify exact remote SHA, CI and release assets after every publication.
+4. Expand native desktop, decompiler and harness tests as environments become available; update exact labels.
 
 ## Development Roadmap
 

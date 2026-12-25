@@ -1,0 +1,20 @@
+name: Apple Silicon qualification (manual, availability-dependent)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Require native Apple Silicon and record environment
+        run: python -c "import platform; print(platform.platform()); print(platform.machine()); print(platform.python_version()); assert platform.system() == 'Darwin' and platform.machine() == 'arm64', 'Native Apple Silicon runner required'"
+      - name: Offline checks only; no decompiler or target execution
+        run: python -B -m unittest discover -s tests -v

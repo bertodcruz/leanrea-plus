@@ -70,6 +70,9 @@ fat Mach-O magic can collide with Java class magic; containers and polyglots may
 be misidentified. Empty/truncated/unrecognized inputs are `unknown` when no full
 signature matches. Nothing here performs cryptanalysis.
 
-Verified only in the available Linux container with Python 3.14.9. Python 3.10+
-syntax and Windows/macOS paths are designed for portability, not runtime-certified
-on those platforms or on Python 3.10.
+Runtime checks include the available Linux container and native hosted Linux,
+Windows Server 2025 and Intel macOS 15 helper/documentation suites. Exact versions
+and run links are recorded in [verification](../docs/VERIFICATION.md). Windows
+10/11 desktop behavior and the current suite on Apple Silicon remain unverified;
+an earlier 16-test revision passed on native Apple Silicon. External analysis-tool
+compatibility is not established by these helper tests.

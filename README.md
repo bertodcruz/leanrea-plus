@@ -2,7 +2,7 @@
 
 A lightweight, CLI-only skill for **authorized software analysis, interoperability and documentation**. Based on [aicodeking/leanrea](https://github.com/aicodeking/leanrea), with progressive platform/tool guidance and evidence-focused reporting.
 
-**v0.1.0 is in release preparation.** See [project status](PROJECT_STATUS.md) for what has actually been tested and what remains blocked. No comparative speed, cost or token-efficiency claim is made.
+**v0.1.0** — see [project status](PROJECT_STATUS.md) and [releases](https://github.com/bertodcruz/leanrea-plus/releases) for verification scope and downloads. No comparative speed, cost or token-efficiency claim is made.
 
 ## What it does
 
@@ -16,7 +16,13 @@ No MCP dependency, daemon, required database, telemetry, automatic installer, ma
 
 ## Install manually
 
-Obtain this repository through an authorized download or clone. Until public publication is verified, do not assume a GitHub URL exists. Keep the **whole repository directory** together so relative module links resolve.
+Clone the public repository, or obtain a reviewed source archive from its releases. Keep the **whole repository directory** together so relative module links resolve.
+
+```sh
+git clone https://github.com/bertodcruz/leanrea-plus.git
+```
+
+For a pinned installation, select a reviewed release tag or commit rather than assuming the moving `main` branch is immutable.
 
 1. Review [SKILL.md](SKILL.md) and the authorization boundaries.
 2. Place the complete folder in your agent's supported skill location, or point the agent at the root `SKILL.md` in its existing local checkout.
@@ -48,7 +54,7 @@ Availability is not compatibility: check installed version/help and supported ta
 
 ## Platform and agent compatibility
 
-Dedicated native guidance exists for [Linux](platforms/linux.md), [Windows](platforms/windows.md) and [macOS](platforms/macos.md). **Guidance is not platform certification.** Native test coverage is recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md). Windows, macOS Intel and Apple Silicon remain unverified until their actual tests run.
+Dedicated native guidance exists for [Linux](platforms/linux.md), [Windows](platforms/windows.md) and [macOS](platforms/macos.md). **Guidance is not platform certification.** The helper/documentation suite has separate native-run evidence in [PROJECT_STATUS.md](PROJECT_STATUS.md). Hosted-runner checks do not certify every external tool, Windows 10/11 desktop behavior or a full agent workflow.
 
 Hermes, Pi/Pi Durable, Claude Code, Codex, OpenCode, Cursor and other CLI-capable agents are design targets. They share one text definition, not separate implementations. Each harness's loading, relative-link access and tool behavior needs its own verification. Development participation by Hermes or Pi is not an end-to-end skill compatibility test.
 
