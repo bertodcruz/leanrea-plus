@@ -8,6 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_readme_core_size_matches_actual_bytes(self):
+        size = (ROOT / 'SKILL.md').stat().st_size
+        expected = (f'**Core size:** {size:,} bytes '
+                    f'({size / 1000:.1f} KB / {size / 1024:.1f} KiB).')
+        self.assertIn(expected, (ROOT / 'README.md').read_text(encoding='utf-8'),
+                      'Update the README measurement whenever the core changes')
+
     def test_git_text_checkout_uses_lf(self):
         attributes = ROOT / '.gitattributes'
         self.assertTrue(attributes.is_file(), 'Windows checkout must not rewrite skill line endings')

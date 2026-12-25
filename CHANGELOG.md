@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — documentation update, 2026-12-25
+
+- Align the README and GitHub About/description with the modular LeanREA+ design, measured 11,624-byte core and optional platform/tool/workflow guidance.
+- Distinguish core bytes from total repository size, token usage and the original upstream 8 KB/benchmark claims.
+- Add a README-size regression check so future core changes require an updated measurement; local suite now has 20 tests.
+- Preserve the published v0.1.0 tag and release assets unchanged; their recorded suite remains 19 tests.
+
 ## 0.1.0 — 2026-12-25
 
 ### Added

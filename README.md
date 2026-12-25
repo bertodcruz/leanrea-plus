@@ -1,6 +1,6 @@
 # LeanREA+
 
-A lightweight, CLI-only skill for **authorized software analysis, interoperability and documentation**. Based on [aicodeking/leanrea](https://github.com/aicodeking/leanrea), with progressive platform/tool guidance and evidence-focused reporting.
+A **modular, CLI-only reverse-engineering skill for AI agents**, focused on authorized software analysis, interoperability and documentation. LeanREA+ builds on [aicodeking/leanrea](https://github.com/aicodeking/leanrea) with an approximately **12 KB core**, progressively loaded platform/tool guidance, community fixes and evidence-focused reporting. It is **not a single-file distribution**.
 
 **v0.1.0** — see [project status](PROJECT_STATUS.md) and [releases](https://github.com/bertodcruz/leanrea-plus/releases) for verification scope and downloads. No comparative speed, cost or token-efficiency claim is made.
 
@@ -13,6 +13,19 @@ A lightweight, CLI-only skill for **authorized software analysis, interoperabili
 - Provides optional standard-library Python target identification; the skill itself needs no Python runtime.
 
 No MCP dependency, daemon, required database, telemetry, automatic installer, mandatory cloud service or required agent framework. Analysis tools remain separate optional installations. The skill is stateless by default; tools can write run-owned output only when the task authorizes it.
+
+## Size and progressive loading
+
+**Core size:** 11,624 bytes (11.6 KB / 11.4 KiB).
+
+That measurement is for the root `SKILL.md` only—not the whole repository, all documentation or a measured token count. The core routes an agent to just the relevant modules:
+
+- `platforms/`: native Linux, Windows PowerShell and macOS guidance.
+- `tools/`: optional Zword and Ghidra interfaces, prerequisites and limitations.
+- `workflows/`: focused Electron, native-analysis and evidence-reporting procedures.
+- `scripts/`: an optional standard-library Python inspector; not a core requirement.
+
+Human documentation, audit records and tests remain separate from the agent's normal task context. Install the whole tree so relative links work, but do not load every module at once. The original LeanREA's roughly 8 KB single-file description and benchmark results do **not** describe LeanREA+.
 
 ## Install manually
 

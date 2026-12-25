@@ -4,6 +4,10 @@
 
 v0.1.0, 2026-12-25. Public native fork: [bertodcruz/leanrea-plus](https://github.com/bertodcruz/leanrea-plus), preserving the AICodeKing parent/history. Repository-specific write access and a fresh anonymous clone were verified. Release artifacts and exact CI outcomes are linked in the verification record; optional-tool/harness gaps remain explicit. No credentials are bundled.
 
+## Main-branch documentation update — 2026-12-25
+
+The README and GitHub About/description now describe the modular design and the measured 11,624-byte core (11.6 KB / 11.4 KiB), not an 8 KB single-file distribution. A new size-claim regression brings the main-branch suite to 20 tests. The v0.1.0 tag, release assets and their historical 19-test evidence remain unchanged.
+
 ## Project Overview
 
 CLI-only, agent-independent guidance for authorized software analysis, interoperability and documentation. Frozen foundation: AICodeKing LeanREA `09ba4aa0217f82cd880f855a60b877f59f39b22b`. Original MIT history/notice preserved. No tool/framework/service is silently installed.
@@ -33,7 +37,7 @@ Reliability, capability, cross-platform compatibility, token efficiency, speed, 
 
 ## Work in Progress
 
-Independent final review passed with no security concerns or logic errors. After native Windows CI findings, LF checkout normalization and platform-specific metadata handling gained regression tests; Pi-Pocket independently approved the fix. The current local aggregate suite passes all 19 tests, no skips. Exact-index/reachable-history named-pattern scans found no matches; Gitleaks was unavailable and this limited scan is not a guarantee. Remaining work is broader external-tool, desktop-OS and harness qualification, not a claim that all such behavior is verified.
+Independent final review passed with no security concerns or logic errors. After native Windows CI findings, LF checkout normalization and platform-specific metadata handling gained regression tests; Pi-Pocket independently approved the fix. The current local main-branch aggregate suite passes all 20 tests, no skips; the published v0.1.0 suite and native evidence remain 19 tests. Exact-index/reachable-history named-pattern scans found no matches; Gitleaks was unavailable and this limited scan is not a guarantee. Remaining work is broader external-tool, desktop-OS and harness qualification, not a claim that all such behavior is verified.
 
 ## Community Audit Status
 
@@ -71,7 +75,7 @@ No platform/harness becomes Verified merely because documentation exists. Option
 
 ## Testing Status
 
-See [verification record](docs/VERIFICATION.md). The local aggregate suite has 19 tests. Benign signature/path/error/missing-tool fixtures, bounded reads, mutation checks, temporary-environment behavior and documentation regressions are covered. Native CI runs record OS/architecture/Python separately; a hosted Server runner is not Windows desktop certification, and offline checks do not validate external decompilers or complete agent workflows.
+See [verification record](docs/VERIFICATION.md). The main-branch aggregate suite has 20 tests; published v0.1.0 and its recorded native checks have 19. Benign signature/path/error/missing-tool fixtures, bounded reads, mutation checks, temporary-environment behavior and documentation regressions are covered. Native CI runs record OS/architecture/Python separately; a hosted Server runner is not Windows desktop certification, and offline checks do not validate external decompilers or complete agent workflows.
 
 ## Deferred Improvements
 
