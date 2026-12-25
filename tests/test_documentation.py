@@ -8,6 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_git_text_checkout_uses_lf(self):
+        attributes = ROOT / '.gitattributes'
+        self.assertTrue(attributes.is_file(), 'Windows checkout must not rewrite skill line endings')
+        self.assertIn('* text=auto eol=lf', attributes.read_text(encoding='utf-8'))
+
     def test_release_documents_exist(self):
         required = ['SKILL.md', 'README.md', 'PROJECT_STATUS.md', 'CHANGELOG.md',
                     'ATTRIBUTION.md', 'CONTRIBUTING.md', 'LICENSE', 'RELEASE_NOTES.md',

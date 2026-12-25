@@ -23,5 +23,23 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Record actual runner and interpreter
         run: python -c "import platform; print(platform.platform()); print(platform.machine()); print(platform.python_version())"
+      - name: Diagnose Windows metadata from benign temporary fixtures
+        if: runner.os == 'Windows'
+        shell: python
+        run: |
+          import os, tempfile, pathlib, json
+          fields = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+          with tempfile.TemporaryDirectory() as work:
+              target = pathlib.Path(work) / 'fixture.bin'
+              for payload in (b'ordinary data', b'\x7fELF', b'MZ'):
+                  target.write_bytes(payload)
+                  before = target.lstat()
+                  fd = os.open(target, os.O_RDONLY | os.O_BINARY)
+                  try:
+                      opened = os.fstat(fd)
+                      current = target.lstat()
+                      print(json.dumps({'fixture_bytes': len(payload), 'before': {f: getattr(before, f) for f in fields}, 'opened': {f: getattr(opened, f) for f in fields}, 'current': {f: getattr(current, f) for f in fields}}))
+                  finally:
+                      os.close(fd)
       - name: Offline checks only; no decompiler or target execution
         run: python -B -m unittest discover -s tests -v
