@@ -2,3 +2,7 @@ bench/work/
 rea_tools.json
 .DS_Store
 __pycache__/
+*.py[cod]
+# Local historical copies only; originals remain in Git history.
+archive/upstream/bench/
+archive/upstream/README.md
