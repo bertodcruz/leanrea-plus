@@ -60,4 +60,17 @@ checks nor a platform's presence establish external decompiler or installed-agen
 workflow correctness. Source archives and Git bundles are verified against their
 exported commit; downloadable verification/checksum files identify the exact build.
 
-This record is not a compatibility certification for external tools, decompilers or agent harnesses. No benchmark was performed.
+## Zword runtime qualification — subsequent main-branch check, 2026-12-25
+
+The [Zword runtime report](ZWORD_RUNTIME_TEST.md) records 27 real CLI invocations
+and 28 asserted observations against known-source Linux ELF fixtures, including a
+function whose names/debug info were stripped. Identification, native decompilation,
+references, path handling, error cases, bounds and pagination worked within that
+scope; original input hashes were unchanged. Default-store and extra private-state
+writes, nested partial statuses and a DWARF naming collision are explicit limits.
+Only fixture source and curated documentation are committed—not tool binaries,
+compiled samples, keys, raw logs or analysis stores. This does not change the
+historical v0.1.0 release assets or certify other tool platforms/formats. Ghidra was
+not executed and retains its prior unverified status.
+
+This record does not certify external tools or agent harnesses beyond explicitly scoped observations. No benchmark was performed.

@@ -8,6 +8,10 @@ v0.1.0, 2026-12-25. Public native fork: [bertodcruz/leanrea-plus](https://github
 
 The README and GitHub About/description now describe the modular design and the measured 11,624-byte core (11.6 KB / 11.4 KiB), not an 8 KB single-file distribution. A new size-claim regression brings the main-branch suite to 20 tests. The v0.1.0 tag, release assets and their historical 19-test evidence remain unchanged.
 
+## Zword runtime qualification — 2026-12-25
+
+Zword 0.2.4 CLI execution was tested on Linux x86-64/glibc 2.41 using project-owned ELF fixtures: 27 invocations and 28 asserted observations, including named/nameless decompilation, references, error statuses, bounds, pagination and workspace writes. **Partial qualification:** the engine runs and recovers the known operations, but discovery/call inference can be partial and DWARF naming produced a reproducible invalid-C declaration. See [the runtime report](docs/ZWORD_RUNTIME_TEST.md). Original input bytes were unchanged. No global tool installation or service was added. Ghidra remains untested, as requested; Windows/macOS Zword execution and broader formats are not certified.
+
 ## Project Overview
 
 CLI-only, agent-independent guidance for authorized software analysis, interoperability and documentation. Frozen foundation: AICodeKing LeanREA `09ba4aa0217f82cd880f855a60b877f59f39b22b`. Original MIT history/notice preserved. No tool/framework/service is silently installed.
@@ -49,7 +53,7 @@ Coverage gaps: unavailable histories, unadvertised/private refs, non-atomic inve
 
 - GitHub CI exposed Windows LF-checkout and `lstat`/`fstat` ctime differences; both were reproduced and fixed. Native Windows Server checks pass for the helper/documentation scope, not Windows 10/11 desktop certification.
 - Ghidra automated pseudocode export requires a real reviewed/tested script; none is shipped. Version-specific loader behavior remains unverified.
-- Zword state containment, runtime results and tool/platform minimum-version details need actual host testing.
+- Linux Zword smoke checks observed both store artifacts and private-state writes; a DWARF naming collision and partial analyses remain documented limits. Other platforms/formats and OS-enforced write containment still need qualification; see docs/ZWORD_RUNTIME_TEST.md.
 - Helper path race checks are not a secure snapshot/sandbox; Windows lacks portable `O_NOFOLLOW` protection. See scripts/README.md.
 - Original benchmark files are historical archive only and can contain obsolete/unsafe recipes. They are excluded from the lean install bundle; original history preserves provenance.
 
@@ -79,7 +83,7 @@ See [verification record](docs/VERIFICATION.md). The main-branch aggregate suite
 
 ## Deferred Improvements
 
-Real decompiler/agent/OS qualification, a targeted Ghidra exporter if justified, optional mobile deep workflows, non-Tier-1 platforms, vendor installation adapters and comparative benchmarking. No deferred item is presented as delivered.
+Broader decompiler-format/platform, agent and desktop-OS qualification, a targeted Ghidra exporter if justified, optional mobile deep workflows, non-Tier-1 platforms, vendor installation adapters and comparative benchmarking. No deferred item is presented as delivered.
 
 ## Benchmark Plan
 

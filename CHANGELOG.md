@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased — documentation update, 2026-12-25
+## Unreleased — runtime qualification and documentation, 2026-12-25
+
+- Execute official checksum-verified Zword v0.2.4 on benign Linux ELF fixtures: 27 CLI invocations and 28 asserted observations, including genuine name-stripped address-based decompilation; original inputs unchanged.
+- Add the fixture source and a scoped runtime report; document nested partial states, successful exits for missing/unsupported inspections, private-state writes and a reproduced DWARF naming collision. No downloaded tool, compiled target, raw log or store is bundled; Ghidra was not tested.
 
 - Align the README and GitHub About/description with the modular LeanREA+ design, measured 11,624-byte core and optional platform/tool/workflow guidance.
 - Distinguish core bytes from total repository size, token usage and the original upstream 8 KB/benchmark claims.

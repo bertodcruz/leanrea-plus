@@ -65,6 +65,8 @@ Do not copy only the root file or only the legacy `leanrea/` folder: module path
 
 Availability is not compatibility: check installed version/help and supported target format. Missing tools yield a fallback or explicit limitation, never a download or automatic installation. No tool is mandatory for unrelated tasks.
 
+**Zword runtime check:** v0.2.4 was exercised on Linux x86-64 using benign ELF fixtures, including a nameless stripped function. Basic execution works, with partial-analysis and pseudocode-rendering caveats; see the [runtime report](docs/ZWORD_RUNTIME_TEST.md). This is not a Windows/macOS, all-format or compilable-C guarantee. Ghidra execution remains untested.
+
 ## Platform and agent compatibility
 
 Dedicated native guidance exists for [Linux](platforms/linux.md), [Windows](platforms/windows.md) and [macOS](platforms/macos.md). **Guidance is not platform certification.** The helper/documentation suite has separate native-run evidence in [PROJECT_STATUS.md](PROJECT_STATUS.md). Hosted-runner checks do not certify every external tool, Windows 10/11 desktop behavior or a full agent workflow.
